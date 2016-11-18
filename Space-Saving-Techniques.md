@@ -25,3 +25,23 @@
 }
 ```
 
+### Shorten a paragraph
+
+````
+% import
+\usepackage{microtype}
+\SetExpansion
+[ context = sloppy,
+stretch = 30,
+shrink = 36,
+step = 1 ]
+{ encoding = {OT1,T1,TS1} }
+{ }
+%source: http://tex.stackexchange.com/a/280936/9075
+
+% use
+{\microtypecontext{expansion=sloppy}
+This text shrinks a bit more to help saving a line if only one word is put in the last line of the paragraph.
+}
+
+```

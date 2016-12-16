@@ -113,6 +113,11 @@
 % import
 \usepackage{marginnote} % notes on the margin of the page
 
+% ensures this is always correctly aligned
+% see http://tex.stackexchange.com/questions/16141/align-marginpar-with-beginning-of-paragraph
+\let\brokenmarginnote\marginnote
+\renewcommand{\marginnote}[1]{\hspace{0pt}\brokenmarginnote{#1}}
+
 % usage
 \marginnote{This is put right next to the paragraph}
 ```

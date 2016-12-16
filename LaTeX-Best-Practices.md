@@ -23,7 +23,8 @@
 
 % use
 \chapter{Background}
-\epigraph{If I have seen further, it is by standing on the shoulders of giants.}{\textit{Isaac Newton}}
+% optionally, use \epigraphhead[30]{\epigraph...} to put the epigraph above the chapter name
+\epigraph{If I have seen further, it is by standing on the shoulders of giants.}{\emph{Isaac Newton}}
 ```
 
 # Tables

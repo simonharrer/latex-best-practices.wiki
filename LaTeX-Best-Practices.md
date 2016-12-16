@@ -49,6 +49,7 @@
 ```latex
 \usepackage{warning} % for warning messages
 \usepackage{refcheck} % show unused labels
+\usepackage{strict} % check for not using undefined environments
 
 \usepackage{microtype} % nicer output
 \usepackage{hfoldsty} % nicer output
@@ -77,9 +78,9 @@
 # URLs and references
 
 ```latex
+\usepackage[hyphens]{url} % detection of urls
 \usepackage{hyperref} % should be imported after all other packages as it changes a lot
-\usepackage{url} % detection of urls
-\usepackage{breakurl} % correct breaking of urls
+\usepackage[all]{hypcap} % Adjusting the anchors of captions
 \usepackage[hyperpageref]{backref} % add backlinks from the references to the cited pages
 \usepackage[capitalise,nameinlink]{cleveref} % always prepend the correct type before each reference
 ```
@@ -94,7 +95,7 @@
 
 ```latex
 % import
-\usepackage{acronym}
+\usepackage[printonlyused,withpage]{acronym}
 
 % usage list
 \begin{acronym}
@@ -102,10 +103,11 @@
 \end{acronym}
 
 % usage in text
-\ac{API} % API
-\acf{API} % Application Programming Interface (API)
-\acs{API} % APIs
-\acfs{API} % Application Programming Interfaces (APIs)
+\ac{API} % API, show full if first use
+\acf{API} % always Application Programming Interface (API)
+\acp{API} % APIs, show full if first use
+\acfp{API} % always Application Programming Interfaces (APIs)
+\acs{API} % always API
 ```
 # Keywords besides paragraph
 
@@ -122,3 +124,11 @@
 \marginnote{This is put right next to the paragraph}
 ```
 
+# Special Commands
+
+```latex
+% user stories
+\newcommand{\userstory}[3]{\textbf{As a} #1, \textbf{I want to} #2 \textbf{so that I can} #3.}
+
+
+```

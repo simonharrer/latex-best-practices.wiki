@@ -32,32 +32,27 @@
 ```latex
 % import
 \usepackage{xspace}
-
-% tip by http://tex.stackexchange.com/a/73710/9075
-\makeatletter
- \renewcommand{\labelname}[1]{% \labelname{<stuff>}
-  \def\@currentlabelname{#1}}%
-\makeatother
 ```
 
 ```latex
 % commands
 \newcounter{requirement}
+\renewcommand*\therequirement{R\arabic{requirement}}
+
+
 \newcommand{\requirement}{%
-\refstepcounter{requirement}% increment <requirement> counter and make it referable
-R\therequirement% output R<requirement> 
-\labelname{R\therequirement}% ensure that \nameref will use R<requirement> as its full name
-\xspace% no space gaps
+(%
+\refstepcounter{requirement}%
+\therequirement%
+)%
 }
 
 % usage
-\requirement\label{req:fast-tests} % R1
-\requirement\label{req:make-world-a-better-place} % R2
+\requirement\label{req:fast-tests} % (R1)
+\requirement\label{req:make-world-a-better-place} % (R2)
 
-\nameref{req:fast-tests} % R1 (but as a reference to the place where the requirement has been defined)
-\ref{req:fast-tests} % 1
-\nameref{req:make-world-a-better-place} % R2
-\ref{req:make-world-a-better-place} % 2
+\ref{req:fast-tests} % R1
+\ref{req:make-world-a-better-place} % R2
 ```
 
 I could have created the label as part of the macro, but then, most LaTeX editors will not be able to code complete these labels as they cannot determine that any passed parameters are labels. Moreover, [textools](https://github.com/simonharrer/textools) can detect these labels and check whether they are unused.

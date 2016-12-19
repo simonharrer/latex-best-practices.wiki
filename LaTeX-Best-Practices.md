@@ -27,6 +27,39 @@
 \epigraph{If I have seen further, it is by standing on the shoulders of giants.}{\emph{Isaac Newton}}
 ```
 
+# Custom Counters and References
+
+```latex
+% import
+\usepackage{xspace}
+
+% tip by http://tex.stackexchange.com/a/73710/9075
+\makeatletter
+ \renewcommand{\labelname}[1]{% \labelname{<stuff>}
+  \def\@currentlabelname{#1}}%
+\makeatother
+```
+
+```latex
+% commands
+\newcounter{requirement}
+\newcommand{\requirement}{%
+\refstepcounter{requirement}% increment <requirement> counter and make it referable
+R\therequirement% output R<requirement> 
+\labelname{R\therequirement}% ensure that \nameref will use R<requirement> as its full name
+\xspace% no space gaps
+}
+
+% usage
+\requirement\label{req:fast-tests} % R1
+\requirement\label{req:make-world-a-better-place} % R2
+
+\nameref{req:fast-tests} % R1 (but as a reference to the place where the requirement has been defined)
+\ref{req:fast-tests} % 1
+\nameref{req:make-world-a-better-place} % R2
+\ref{req:make-world-a-better-place} % 2
+```
+
 # Tables
 
 ```latex

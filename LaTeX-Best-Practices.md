@@ -30,20 +30,13 @@
 # Custom Counters and References
 
 ```latex
-% import
-\usepackage{xspace}
-```
-
-```latex
 % commands
-\newcounter{requirement}
-\renewcommand*\therequirement{R\arabic{requirement}}
-
-
+\newcounter{requirement}% create counter <requirement> with <0> as initial value
+\renewcommand*\therequirement{R\arabic{requirement}}% ensure that the counter is always printed as R<requirement>
 \newcommand{\requirement}{%
 (%
-\refstepcounter{requirement}%
-\therequirement%
+\refstepcounter{requirement}% <requirement> = <requirement> + <1>
+\therequirement% print R<requirement>
 )%
 }
 

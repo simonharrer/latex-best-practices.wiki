@@ -60,6 +60,8 @@ R\therequirement% output R<requirement>
 \ref{req:make-world-a-better-place} % 2
 ```
 
+I could have created the label as part of the macro, but then, most LaTeX editors will not be able to code complete these labels as they cannot determine that any passed parameters are labels. Moreover, [textools](https://github.com/simonharrer/textools) can detect these labels and check whether they are unused.
+
 # Tables
 
 ```latex

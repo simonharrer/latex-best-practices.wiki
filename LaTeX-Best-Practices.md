@@ -157,5 +157,9 @@ I could have created the label as part of the macro, but then, most LaTeX editor
 % user stories
 \newcommand{\userstory}[3]{\textbf{As a} #1, \textbf{I want to} #2 \textbf{so that I can} #3.}
 
-
+% describing XML elements, attributes, and values of attributes
+\newcommand{\xml}[1]{\texttt{<#1>}} % <element> in typewriter
+\newcommand{\attr}[1]{\texttt{@#1}} % @attribute in typewriter
+\newcommand{\attrval}[2]{\texttt{#1}=\val{#2}} % attribute="value" in typewriter (only equals sign is normal)
+\newcommand{\val}[1]{\texttt{"#1"}} % "value" in typewriter
 ```

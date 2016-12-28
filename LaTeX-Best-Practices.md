@@ -144,6 +144,9 @@ I could have created the label as part of the macro, but then, most LaTeX editor
 \let\brokenmarginnote\marginnote
 \renewcommand{\marginnote}[1]{\hspace{0pt}\brokenmarginnote{#1}}
 
+% use footnotesize as a font size to push the margin notes into the background
+\renewcommand{\marginnote}[1]{\hspace{0pt}\brokenmarginnote{{\footnotesize #1}}}
+
 % usage
 \marginnote{This is put right next to the paragraph}
 ```

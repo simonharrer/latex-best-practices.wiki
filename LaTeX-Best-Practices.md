@@ -15,6 +15,12 @@
 \overfullrule=2cm % allows to find overfull hboxes much quicker
 ```
 
+# figures only appear after their first use, never ever before   
+
+```latex
+\usepackage{flafter} 
+```
+
 # Inspirational Quotes
 
 ```latex

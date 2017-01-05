@@ -27,7 +27,7 @@
 
 ### Shorten a paragraph
 
-````
+```tex
 % import
 \usepackage{microtype}
 \SetExpansion
